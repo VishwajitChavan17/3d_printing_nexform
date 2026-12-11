@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #FF5500;
+  --color-primary-hover: #FF6A1A;
+  --color-cyan-accent: #00E5FF;
+  --color-surface: #0A0B0E;
+  --color-surface-low: #0E1015;
+  --color-surface-card: #12141A;
+  --color-surface-high: #181B23;
+  --color-outline: #363C4A;
+  --color-outline-variant: #232732;
+  --color-on-surface: #F4F6F8;
+  --color-on-surface-variant: #8E95A5;
+  --color-success: #22C55E;
+  --color-danger: #FF5449;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0A0B0E;
+  color: #F4F6F8;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(35, 39, 50, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 39, 50, 0.45) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-primary {
+  box-shadow: 0 0 24px rgba(255, 85, 0, 0.28);
+}
+.glow-primary:hover {
+  box-shadow: 0 0 32px rgba(255, 85, 0, 0.45);
+}
+
+@keyframes scanPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+.scan-pulse {
+  animation: scanPulse 2s ease-in-out infinite;
 }
