@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import Navbar from '@/components/layout/Navbar';
+import { QuoteFileProvider } from '@/context/QuoteFileContext';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -19,8 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NEXFORM — Precision Additive Manufacturing',
-  description: 'On-demand industrial FDM, SLA, SLS, and Metal 3D printing with instant browser quoting.',
+  title: 'NEXFORM — Precision 3D Printing on Creality K1C',
+  description:
+    'On-demand precision 3D printing in PLA and ABS powered by Creality K1C CoreXY printers. Upload your CAD file for an instant preview and quote.',
 };
 
 export default function RootLayout({
@@ -29,11 +31,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-surface text-on-surface antialiased selection:bg-primary/30 selection:text-white">
-        <Navbar />
-        {children}
+      <body className="min-h-screen bg-surface text-on-surface antialiased selection:bg-primary/30 selection:text-on-surface">
+        <QuoteFileProvider>
+          <Navbar />
+          {children}
+        </QuoteFileProvider>
       </body>
     </html>
   );

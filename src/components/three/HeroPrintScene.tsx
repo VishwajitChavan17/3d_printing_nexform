@@ -1,236 +1,241 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
-import { Grid3X3, Move3D, Play } from 'lucide-react';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-type HeroMatKey = 'carbon' | 'resin' | 'titanium';
+type MatKey = 'pla' | 'abs' | 'metal';
 
-const MAT_PRESETS: Record<
-  HeroMatKey,
-  { label: string; hud: string; color: string; metalness: number; roughness: number; opacity: number }
+const PRESETS: Record<
+  MatKey,
+  { label: string; color: string; metalness: number; roughness: number; clearcoat: number }
 > = {
-  carbon: {
-    label: 'Carbon Nylon',
-    hud: 'PA12 CARBON',
-    color: '#222630',
-    metalness: 0.35,
-    roughness: 0.52,
-    opacity: 1,
-  },
-  resin: {
-    label: 'Clear Resin',
-    hud: 'CLEAR RESIN',
-    color: '#67e8f9',
-    metalness: 0.1,
-    roughness: 0.14,
-    opacity: 0.76,
-  },
-  titanium: {
-    label: 'Brushed Titanium',
-    hud: 'TI6AL4V TITANIUM',
-    color: '#b4becd',
-    metalness: 0.88,
-    roughness: 0.25,
-    opacity: 1,
-  },
+  pla: { label: 'PLA', color: '#E9E2D2', metalness: 0, roughness: 0.42, clearcoat: 0.25 },
+  abs: { label: 'ABS', color: '#1B1E25', metalness: 0.05, roughness: 0.28, clearcoat: 0.7 },
+  metal: { label: 'Metal', color: '#B9965B', metalness: 1, roughness: 0.26, clearcoat: 0 },
 };
 
-function TurbineImpeller({
-  matKey,
-  wireframe,
-  clipPlane,
-  printProgressRef,
-  onLayerChange,
-}: {
-  matKey: HeroMatKey;
-  wireframe: boolean;
-  clipPlane: THREE.Plane;
-  printProgressRef: React.MutableRefObject<number>;
-  onLayerChange: (layer: number) => void;
-}) {
+/* Half-profile of a turned queen (radius, height). Revolved with a lathe. */
+const PROFILE: [number, number][] = [
+  [0, 0], [0.9, 0], [1.18, 0.03], [1.22, 0.1], [1.2, 0.2], [1.05, 0.27], [0.8, 0.3],
+  [0.78, 0.36], [0.92, 0.42], [0.95, 0.5], [0.8, 0.58], [0.58, 0.85], [0.44, 1.3],
+  [0.38, 1.75], [0.42, 2.1], [0.55, 2.2], [0.7, 2.26], [0.72, 2.33], [0.62, 2.4],
+  [0.56, 2.5], [0.7, 2.75], [0.82, 3.0], [0.8, 3.08], [0.55, 3.06], [0, 3.0],
+];
+
+const HEIGHT = 3.4; // incl. crown and finial
+const CENTER = 1.65; // vertical centre of the piece
+const REVEAL_DELAY = 0.35;
+const REVEAL_TIME = 4.2;
+
+function easeInOut(t: number) {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+function Studio() {
+  const { gl, scene } = useThree();
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const tex = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = tex;
+    scene.environmentIntensity = 0.9;
+    return () => {
+      scene.environment = null;
+      tex.dispose();
+      pmrem.dispose();
+    };
+  }, [gl, scene]);
+  return null;
+}
+
+function Queen({ matKey, reduced }: { matKey: MatKey; reduced: boolean }) {
+  const size = useThree((s) => s.size);
+  const rootRef = useRef<THREE.Group>(null);
+  const spinRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
-  const lastReportedLayer = useRef(-1);
+  const capRef = useRef<THREE.Mesh>(null);
 
-  const preset = MAT_PRESETS[matKey];
+  const { geometry, samples } = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3(
+      PROFILE.map(([x, y]) => new THREE.Vector3(x, y, 0)),
+      false,
+      'centripetal'
+    );
+    const pts = curve.getPoints(360).map((v) => new THREE.Vector2(Math.max(v.x, 0.0001), v.y));
+    return { geometry: new THREE.LatheGeometry(pts, 200), samples: pts };
+  }, []);
 
-  const material = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: preset.color,
-      metalness: preset.metalness,
-      roughness: preset.roughness,
-      transparent: preset.opacity < 1,
-      opacity: preset.opacity,
-      wireframe,
+  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 100), []);
+
+  const make = (clip: boolean) => {
+    const p = PRESETS[matKey];
+    return new THREE.MeshPhysicalMaterial({
+      color: p.color,
+      metalness: p.metalness,
+      roughness: p.roughness,
+      clearcoat: p.clearcoat,
+      clearcoatRoughness: 0.2,
       side: THREE.DoubleSide,
-      clippingPlanes: [clipPlane],
-      clipShadows: true,
+      clippingPlanes: clip ? [plane] : [],
     });
-  }, [preset, wireframe, clipPlane]);
+  };
+  const solid = useMemo(() => make(true), [matKey, plane]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cap = useMemo(() => make(false), [matKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const blades = useMemo(() => Array.from({ length: 12 }, (_, i) => (i / 12) * Math.PI * 2), []);
-  const ribs = useMemo(() => Array.from({ length: 24 }, (_, i) => (i / 24) * Math.PI * 2), []);
+  const spikes = useMemo(
+    () =>
+      Array.from({ length: 9 }, (_, i) => {
+        const a = (i / 9) * Math.PI * 2;
+        return [Math.cos(a) * 0.69, Math.sin(a) * 0.69] as const;
+      }),
+    []
+  );
 
-  useFrame((_, delta) => {
-    if (printProgressRef.current < 1) {
-      printProgressRef.current = Math.min(1, printProgressRef.current + delta * 0.28);
-      const yHeight = -0.78 + printProgressRef.current * 1.75;
-      clipPlane.constant = yHeight;
-      if (ringRef.current) {
-        ringRef.current.position.y = yHeight;
-        ringRef.current.visible = printProgressRef.current < 0.99;
+  useFrame((state) => {
+    const root = rootRef.current;
+    const spin = spinRef.current;
+    if (!root || !spin) return;
+
+    const a = size.width / size.height;
+    const s = a < 0.9 ? 0.62 : a < 1.3 ? 0.8 : 1.1;
+    const x = a < 0.9 ? 0 : Math.min(3.0, 1.32 * a);
+    const y = a < 0.9 ? 1.1 : 0;
+    root.position.set(x, y, 0);
+    root.scale.setScalar(s);
+
+    // One-time rise on load.
+    const raw = reduced ? 1 : Math.min(1, Math.max(0, (state.clock.elapsedTime - REVEAL_DELAY) / REVEAL_TIME));
+    const e = easeInOut(raw);
+    const h = e * (HEIGHT + 0.05) - 0.02; // local height of the cut
+    plane.constant = raw >= 1 ? 100 : y + s * (h - CENTER);
+
+    const showing = raw > 0 && raw < 1;
+    if (ringRef.current && capRef.current) {
+      // Cut ring/cap follow the silhouette radius at height h.
+      let r = 0.0001;
+      for (const v of samples) {
+        if (v.y >= h) {
+          r = v.x;
+          break;
+        }
+        r = v.x;
       }
-      const layer = Math.round(printProgressRef.current * 800);
-      if (layer !== lastReportedLayer.current) {
-        lastReportedLayer.current = layer;
-        onLayerChange(layer);
-      }
-    } else if (ringRef.current) {
-      ringRef.current.visible = false;
+      if (h > 3.02) r = Math.max(0.0001, 0.8 * (1 - (h - 3.02) / 0.5));
+      ringRef.current.visible = showing;
+      capRef.current.visible = showing;
+      ringRef.current.position.y = h;
+      capRef.current.position.y = h;
+      ringRef.current.scale.set(r, r, r);
+      capRef.current.scale.set(r, r, 1);
     }
+
+    spin.rotation.y = (reduced ? 0.5 : state.clock.elapsedTime * 0.16) + state.pointer.x * 0.5;
   });
 
   return (
-    <group>
-      {/* Base disc */}
-      <mesh position={[0, -0.55, 0]} material={material}>
-        <cylinderGeometry args={[2.1, 2.2, 0.28, 48]} />
-      </mesh>
-      {/* Central hub cone */}
-      <mesh position={[0, 0.08, 0]} material={material}>
-        <cylinderGeometry args={[0.45, 0.95, 1.35, 36]} />
-      </mesh>
-      {/* Top collar ring */}
-      <mesh position={[0, 0.74, 0]} rotation={[Math.PI / 2, 0, 0]} material={material}>
-        <torusGeometry args={[0.42, 0.08, 14, 32]} />
-      </mesh>
-      {/* 12 Swept Turbine Blades */}
-      {blades.map((angle, i) => (
-        <mesh
-          key={`blade-${i}`}
-          position={[Math.cos(angle) * 1.15, -0.02, Math.sin(angle) * 1.15]}
-          rotation={[0, -angle + 0.42, 0.22]}
-          material={material}
-        >
-          <boxGeometry args={[1.45, 0.85, 0.09]} />
-        </mesh>
-      ))}
-      {/* Outer flange notches */}
-      {ribs.map((angle, i) => (
-        <mesh
-          key={`rib-${i}`}
-          position={[Math.cos(angle) * 2.08, -0.42, Math.sin(angle) * 2.08]}
-          rotation={[0, -angle, 0]}
-          material={material}
-        >
-          <boxGeometry args={[0.18, 0.16, 0.08]} />
-        </mesh>
-      ))}
-      {/* Glowing Laser Scanline Ring */}
-      <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.78, 0]}>
-        <ringGeometry args={[1.95, 2.25, 64]} />
-        <meshBasicMaterial color="#FF5500" side={THREE.DoubleSide} transparent opacity={0.8} />
-      </mesh>
+    <group ref={rootRef}>
+      <group position={[0, -CENTER, 0]}>
+        <group ref={spinRef}>
+          <mesh geometry={geometry} material={solid} />
+
+          {/* Crown */}
+          {spikes.map(([x, z], i) => (
+            <group key={i}>
+              <mesh position={[x, 3.2, z]} material={solid}>
+                <coneGeometry args={[0.1, 0.3, 24]} />
+              </mesh>
+              <mesh position={[x, 3.4, z]} material={solid}>
+                <sphereGeometry args={[0.07, 24, 24]} />
+              </mesh>
+            </group>
+          ))}
+          <mesh position={[0, 3.1, 0]} material={solid}>
+            <cylinderGeometry args={[0.05, 0.07, 0.12, 20]} />
+          </mesh>
+          <mesh position={[0, 3.22, 0]} material={solid}>
+            <sphereGeometry args={[0.16, 28, 28]} />
+          </mesh>
+
+          {/* Fine line where the part is being formed */}
+          <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]} visible={false}>
+            <torusGeometry args={[1, 0.006, 8, 160]} />
+            <meshBasicMaterial color="#E8CC94" transparent opacity={0.9} />
+          </mesh>
+          <mesh ref={capRef} rotation={[-Math.PI / 2, 0, 0]} material={cap} visible={false}>
+            <circleGeometry args={[1, 96]} />
+          </mesh>
+        </group>
+
+        <ContactShadows
+          position={[0, -0.01, 0]}
+          opacity={0.6}
+          scale={7}
+          blur={2.8}
+          far={2.4}
+          resolution={512}
+          color="#000000"
+        />
+      </group>
     </group>
   );
 }
 
 export default function HeroPrintScene() {
-  const [matKey, setMatKey] = useState<HeroMatKey>('carbon');
-  const [wireframe, setWireframe] = useState(false);
-  const [layer, setLayer] = useState(0);
-  const printProgressRef = useRef(0);
-  const clipPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), -0.8), []);
+  const [matKey, setMatKey] = useState<MatKey>('pla');
+  const [reduced, setReduced] = useState(false);
 
-  const handleReplay = () => {
-    printProgressRef.current = 0;
-    clipPlane.constant = -0.8;
-    setLayer(0);
-  };
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
-    <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-low shadow-2xl sm:h-[490px]">
-      <Canvas
-        dpr={[1, 2]}
-        camera={{ position: [3.2, 2.5, 4.1], fov: 42 }}
-        gl={{ antialias: true, localClippingEnabled: true }}
-      >
-        <color attach="background" args={['#0E1015']} />
-        <ambientLight intensity={0.7} color="#dce6f5" />
-        <directionalLight position={[5, 8, 6]} intensity={1.4} color="#ffffff" />
-        <pointLight position={[-4, 2.5, -3]} intensity={18} distance={16} color="#FF5500" />
-        <pointLight position={[4, -1, -4]} intensity={10} distance={16} color="#00E5FF" />
-
-        <gridHelper args={[9, 18, '#363C4A', '#1a1e28']} position={[0, -0.82, 0]} />
-
-        <TurbineImpeller
-          matKey={matKey}
-          wireframe={wireframe}
-          clipPlane={clipPlane}
-          printProgressRef={printProgressRef}
-          onLayerChange={setLayer}
-        />
-
-        <OrbitControls enablePan={false} autoRotate autoRotateSpeed={1.2} minDistance={2.8} maxDistance={9} />
-      </Canvas>
-
-      {/* Top-Left Layer Status HUD */}
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-md border border-outline-variant bg-surface/85 px-3 py-1.5 backdrop-blur-md">
-        <span className="h-2 w-2 rounded-full bg-primary scan-pulse" />
-        <span className="font-mono text-[11px] font-medium tracking-wide text-on-surface">
-          LAYER {String(layer).padStart(3, '0')} / 800 &bull; {MAT_PRESETS[matKey].hud}
-        </span>
-      </div>
-
-      {/* Top-Right Viewport Controls */}
-      <div className="absolute right-3 top-3 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={handleReplay}
-          className="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface/85 px-2.5 py-1.5 font-mono text-[11px] text-on-surface-variant backdrop-blur-md transition hover:border-primary hover:text-on-surface"
+    <>
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <Canvas
+          dpr={[1, 2]}
+          camera={{ position: [0, 0.7, 9], fov: 30 }}
+          gl={{ antialias: true, alpha: true }}
+          onCreated={({ gl }) => {
+            gl.localClippingEnabled = true;
+            gl.toneMapping = THREE.ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.05;
+          }}
         >
-          <Play className="h-3.5 w-3.5 text-primary" />
-          <span className="hidden sm:inline">Print Sim</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setWireframe((w) => !w)}
-          title="Toggle Wireframe"
-          className={`inline-flex items-center justify-center rounded-md border bg-surface/85 p-1.5 backdrop-blur-md transition ${
-            wireframe
-              ? 'border-cyan-accent text-cyan-accent'
-              : 'border-outline-variant text-on-surface-variant hover:border-cyan-accent hover:text-cyan-accent'
-          }`}
-        >
-          <Grid3X3 className="h-4 w-4" />
-        </button>
+          <Studio />
+          <ambientLight intensity={0.25} />
+          <directionalLight position={[4, 6, 5]} intensity={1.8} color="#FFF1DC" />
+          <directionalLight position={[-5, 3, -4]} intensity={1.6} color="#8FB4FF" />
+          <Queen matKey={matKey} reduced={reduced} />
+        </Canvas>
       </div>
 
-      {/* Bottom-Left Drag Hint */}
-      <div className="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-1.5 rounded border border-outline-variant/70 bg-surface/75 px-2.5 py-1 font-mono text-[10px] text-on-surface-variant backdrop-blur-sm sm:flex">
-        <Move3D className="h-3.5 w-3.5 text-cyan-accent" />
-        <span>DRAG TO ORBIT &bull; SCROLL TO ZOOM</span>
+      <div className="absolute right-4 top-24 z-20 sm:right-6 lg:bottom-10 lg:right-8 lg:top-auto">
+        <div role="group" aria-label="Preview material" className="flex items-center gap-6">
+          <span className="text-xs text-on-surface-variant">Material</span>
+          {(Object.keys(PRESETS) as MatKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={matKey === key}
+              onClick={() => setMatKey(key)}
+              className={`border-b pb-1 text-sm transition ${
+                matKey === key
+                  ? 'border-primary text-on-surface'
+                  : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              {PRESETS[key].label}
+            </button>
+          ))}
+        </div>
       </div>
-
-      {/* Bottom-Right Material Switcher */}
-      <div className="absolute bottom-3 right-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-outline-variant bg-surface/90 p-1 backdrop-blur-md">
-        {(Object.keys(MAT_PRESETS) as HeroMatKey[]).map((key) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setMatKey(key)}
-            className={`rounded-md px-2.5 py-1 font-mono text-[11px] transition ${
-              matKey === key
-                ? 'bg-primary font-semibold text-surface'
-                : 'font-medium text-on-surface-variant hover:text-on-surface'
-            }`}
-          >
-            {MAT_PRESETS[key].label}
-          </button>
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

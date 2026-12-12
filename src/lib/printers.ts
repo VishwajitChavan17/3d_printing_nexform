@@ -15,11 +15,25 @@ export interface PrinterSpec {
 
 export const PRINTERS: PrinterSpec[] = [
   {
+    id: 'creality-k1c',
+    name: 'Creality K1C',
+    brand: 'Creality',
+    process: 'FDM',
+    status: 'available',
+    buildVolume: { x: 220, y: 220, z: 250 },
+    maxSpeed: '600 mm/s',
+    nozzleSizes: ['0.4 mm Unicorn'],
+    supportedMaterials: ['PLA', 'ABS'],
+    multiColor: false,
+    rateMultiplier: 1.0,
+    highlight: 'Enclosed CoreXY printer with 300°C all-metal hotend and active carbon filtration.',
+  },
+  {
     id: 'bambu-a1',
     name: 'Bambu Lab A1',
     brand: 'Bambu Lab',
     process: 'FDM',
-    status: 'available',
+    status: 'coming_soon',
     buildVolume: { x: 256, y: 256, z: 256 },
     maxSpeed: '500 mm/s',
     nozzleSizes: ['0.2 mm', '0.4 mm', '0.6 mm'],

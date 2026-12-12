@@ -38,12 +38,13 @@ export default function DashboardPage() {
   const activeOrder = ORDERS.find((o) => o.id === selectedId) ?? ORDERS[0];
 
   return (
+    <div data-theme="dark" className="min-h-screen bg-surface pt-16 text-on-surface">
     <main className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
       {/* Sidebar */}
       <aside className="border-b border-outline-variant bg-surface-low p-5 lg:col-span-3 lg:min-h-[calc(100vh-64px)] lg:border-b-0 lg:border-r">
         <Link
           href="/quote"
-          className="glow-primary flex w-full items-center justify-center gap-2 rounded-md bg-primary py-2.5 text-sm font-semibold text-surface transition hover:bg-primary-hover"
+          className="glow-primary flex w-full items-center justify-center gap-2 rounded-sm bg-primary py-3 text-sm font-semibold text-surface transition hover:bg-primary-hover"
         >
           <Plus className="h-4 w-4" />
           <span>New Instant Quote</span>
@@ -91,19 +92,19 @@ export default function DashboardPage() {
       <div className="space-y-6 p-5 sm:p-8 lg:col-span-9">
         {/* KPI Row */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-xl border border-outline-variant bg-surface-card p-4">
+          <div className="rounded-2xl border border-outline-variant bg-surface-card p-4">
             <p className="font-mono text-[11px] text-on-surface-variant">ACTIVE JOBS</p>
             <p className="mt-1 font-mono text-2xl font-bold text-primary">2</p>
           </div>
-          <div className="rounded-xl border border-outline-variant bg-surface-card p-4">
+          <div className="rounded-2xl border border-outline-variant bg-surface-card p-4">
             <p className="font-mono text-[11px] text-on-surface-variant">PARTS IN PROD</p>
             <p className="mt-1 font-mono text-2xl font-bold text-on-surface">8</p>
           </div>
-          <div className="rounded-xl border border-outline-variant bg-surface-card p-4">
+          <div className="rounded-2xl border border-outline-variant bg-surface-card p-4">
             <p className="font-mono text-[11px] text-on-surface-variant">AVG LEAD TIME</p>
             <p className="mt-1 font-mono text-2xl font-bold text-cyan-accent">2.4 Days</p>
           </div>
-          <div className="rounded-xl border border-outline-variant bg-surface-card p-4">
+          <div className="rounded-2xl border border-outline-variant bg-surface-card p-4">
             <p className="font-mono text-[11px] text-on-surface-variant">SAVED QUOTES</p>
             <p className="mt-1 font-mono text-2xl font-bold text-success">{SAVED_QUOTES.length}</p>
           </div>
@@ -246,7 +247,7 @@ export default function DashboardPage() {
               {SAVED_QUOTES.map((sq) => (
                 <div
                   key={sq.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-outline-variant bg-surface-card p-4"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-outline-variant bg-surface-card p-4"
                 >
                   <div>
                     <p className="font-mono text-xs font-semibold text-on-surface">
@@ -272,5 +273,6 @@ export default function DashboardPage() {
         )}
       </div>
     </main>
+    </div>
   );
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { ArrowRight, ChevronsLeftRight, Cpu, Layers } from 'lucide-react';
+import PageHeader from '@/components/layout/PageHeader';
 
 const INDUSTRIES = ['All', 'Robotics', 'Aerospace', 'Automotive', 'Medical', 'Consumer'];
 
@@ -32,37 +33,30 @@ export default function ShowcasePage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-            Field-Proven Hardware
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-on-surface sm:text-4xl">
-            Built on NEXFORM. Proven in the Field.
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {INDUSTRIES.map((ind) => (
-            <button
-              key={ind}
-              type="button"
-              onClick={() => setIndustry(ind)}
-              className={`rounded-md border px-3 py-1 font-mono text-xs transition ${
-                industry === ind
-                  ? 'border-primary bg-primary font-semibold text-surface'
-                  : 'border-outline-variant bg-surface-card text-on-surface-variant hover:text-on-surface'
-              }`}
-            >
-              {ind}
-            </button>
-          ))}
-        </div>
+    <main data-theme="light" className="min-h-screen bg-surface text-on-surface">
+      <PageHeader title="Built on NEXFORM. Proven in the field." />
+      <div className="mx-auto max-w-[1600px] px-4 pb-24 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap gap-1.5">
+        {INDUSTRIES.map((ind) => (
+          <button
+            key={ind}
+            type="button"
+            onClick={() => setIndustry(ind)}
+            aria-pressed={industry === ind}
+            className={`rounded-sm border px-4 py-2 text-sm font-medium transition ${
+              industry === ind
+                ? 'border-on-surface bg-on-surface text-surface'
+                : 'border-outline-variant bg-surface text-on-surface-variant hover:border-outline hover:text-on-surface'
+            }`}
+          >
+            {ind}
+          </button>
+        ))}
       </div>
 
       {/* Flagship Case Study */}
-      <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-outline-variant bg-surface-card lg:grid-cols-12">
-        <div className="relative flex min-h-[260px] flex-col justify-between bg-surface-low p-6 tech-grid-bg lg:col-span-6">
+      <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-lg border border-outline-variant bg-surface-card lg:grid-cols-12">
+        <div data-theme="dark" className="relative flex min-h-[260px] flex-col justify-between bg-surface p-6 text-on-surface tech-grid-bg lg:col-span-6">
           <span className="w-fit rounded border border-outline-variant bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-cyan-accent">
             PA12 CARBON &bull; PRESS-FIT STEEL BUSHINGS
           </span>
@@ -106,14 +100,14 @@ export default function ShowcasePage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/quote"
-              className="glow-primary inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-xs font-semibold text-surface transition hover:bg-primary-hover"
+              className="glow-primary inline-flex items-center gap-1.5 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-surface transition hover:bg-primary-hover"
             >
               <span>Inspect Similar Part in 3D</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/materials"
-              className="rounded-md border border-outline px-4 py-2.5 text-xs font-semibold text-on-surface hover:bg-surface-high"
+              className="rounded-sm border border-outline px-5 py-3 text-sm font-medium text-on-surface hover:bg-surface-high"
             >
               View PA12-CF Datasheet
             </Link>
@@ -122,10 +116,10 @@ export default function ShowcasePage() {
       </div>
 
       {/* Interactive Before/After Surface Finish Slider */}
-      <div className="mt-12 rounded-2xl border border-outline-variant bg-surface-card p-6">
+      <div className="mt-12 rounded-lg border border-outline-variant bg-surface-card p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-accent">
+            <p className="font-mono text-xs font-semibold text-cyan-accent">
               Post-Processing Comparison
             </p>
             <h3 className="mt-1 font-display text-xl font-bold text-on-surface">
@@ -153,7 +147,7 @@ export default function ShowcasePage() {
           className="relative mt-5 h-60 w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-outline-variant bg-surface-low sm:h-72"
         >
           {/* After: Vapor-Smoothed */}
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0e1118] via-[#151a24] to-[#0a0c10]">
+          <div data-theme="dark" className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0a1120] via-[#101c33] to-[#080e1a]">
             <div className="text-center">
               <p className="font-display text-2xl font-bold text-on-surface">Vapor-Smoothed &amp; Dyed Black</p>
               <p className="mt-1 font-mono text-xs text-cyan-accent">Watertight • Injection-Mold Sheen • Ra 1.4µm</p>
@@ -165,7 +159,8 @@ export default function ShowcasePage() {
 
           {/* Before: Raw As-Printed */}
           <div
-            className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#232732] via-[#1b1f28] to-[#14171f]"
+            data-theme="dark"
+            className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1a2438] via-[#142034] to-[#0e1829]"
             style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
           >
             <div className="text-center">
@@ -179,7 +174,7 @@ export default function ShowcasePage() {
 
           {/* Drag Handle */}
           <div
-            className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-primary shadow-[0_0_12px_#FF5500]"
+            className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-primary shadow-[0_0_12px_var(--primary)]"
             style={{ left: `${sliderPct}%` }}
           >
             <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary bg-surface text-primary shadow-lg">
@@ -194,7 +189,7 @@ export default function ShowcasePage() {
         {filtered.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col justify-between rounded-xl border border-outline-variant bg-surface-card p-5 transition hover:border-outline"
+            className="flex flex-col justify-between rounded-3xl border border-outline-variant bg-surface-card p-6 transition hover:border-on-surface"
           >
             <div>
               <div className="flex items-center justify-between font-mono text-[11px]">
@@ -217,6 +212,7 @@ export default function ShowcasePage() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </main>
   );

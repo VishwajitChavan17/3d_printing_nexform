@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #FF5500;
-  --color-primary-hover: #FF6A1A;
-  --color-cyan-accent: #00E5FF;
-  --color-surface: #0A0B0E;
-  --color-surface-low: #0E1015;
-  --color-surface-card: #12141A;
-  --color-surface-high: #181B23;
-  --color-outline: #363C4A;
-  --color-outline-variant: #232732;
-  --color-on-surface: #F4F6F8;
-  --color-on-surface-variant: #8E95A5;
-  --color-success: #22C55E;
-  --color-danger: #FF5449;
+  --color-primary: #E84E0F;
+  --color-primary-hover: #CF4108;
+  --color-accent: #111315;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F8F9FA;
+  --color-surface-card: #FFFFFF;
+  --color-surface-high: #F1F3F5;
+  --color-outline: #D0D5DD;
+  --color-outline-variant: #E4E7EC;
+  --color-on-surface: #111315;
+  --color-on-surface-variant: #5F6672;
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
 
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
@@ -22,31 +22,9 @@
 
 html,
 body {
-  background-color: #0A0B0E;
-  color: #F4F6F8;
+  background-color: #FFFFFF;
+  color: #111315;
   font-family: var(--font-inter), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
-}
-
-.tech-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(35, 39, 50, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(35, 39, 50, 0.45) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.glow-primary {
-  box-shadow: 0 0 24px rgba(255, 85, 0, 0.28);
-}
-.glow-primary:hover {
-  box-shadow: 0 0 32px rgba(255, 85, 0, 0.45);
-}
-
-@keyframes scanPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.92); }
-}
-.scan-pulse {
-  animation: scanPulse 2s ease-in-out infinite;
 }
