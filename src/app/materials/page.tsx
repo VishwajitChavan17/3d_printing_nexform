@@ -68,7 +68,7 @@ export default function MaterialsPage() {
   const toggleProp = (key: PropFlag) => setProps((p) => ({ ...p, [key]: !p[key] }));
 
   return (
-    <main data-theme="light" className="min-h-screen bg-surface text-on-surface">
+    <main className="min-h-screen bg-surface text-on-surface">
       <PageHeader
         title="Engineering materials, side by side."
         description={`Compare tensile strength, heat deflection, and tolerances across ${filtered.length} materials.`}
@@ -188,7 +188,7 @@ export default function MaterialsPage() {
 
       {/* Datasheet Drawer */}
       {drawerMat && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-on-surface/35 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-md flex-col justify-between border-l border-outline-variant bg-surface p-6 shadow-xl">
             <div className="space-y-5 overflow-y-auto">
               <div className="flex items-start justify-between border-b border-outline-variant pb-4">
@@ -245,7 +245,7 @@ export default function MaterialsPage() {
 
             <Link
               href="/quote"
-              className="mt-6 block w-full rounded-lg bg-on-surface py-3 text-center text-sm font-semibold text-surface hover:bg-on-surface/90"
+              className="mt-6 block w-full rounded-lg bg-on-surface py-3 text-center text-sm font-semibold text-surface hover:opacity-90"
             >
               Start Quote with {drawerMat.name}
             </Link>

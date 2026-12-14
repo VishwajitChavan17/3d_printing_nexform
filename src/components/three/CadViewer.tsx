@@ -128,7 +128,7 @@ export default function CadViewer({
         const f = e.dataTransfer.files?.[0];
         if (f) onDropFile(f);
       }}
-      className="relative flex h-[420px] w-full flex-col bg-[#F4F5F7] lg:h-[calc(100vh-64px)]"
+      className="relative flex h-[420px] w-full flex-col bg-surface-high lg:h-[calc(100vh-64px)]"
     >
       {!hasLoadedModel ? (
         <div className="flex h-full flex-col items-center justify-center p-6 text-center sm:p-10">
@@ -150,7 +150,7 @@ export default function CadViewer({
               <button
                 type="button"
                 onClick={onRequestUpload}
-                className="cursor-pointer rounded-xl bg-on-surface px-5 py-2.5 text-sm font-semibold text-surface transition hover:bg-on-surface/90"
+                className="cursor-pointer rounded-xl bg-on-surface px-5 py-2.5 text-sm font-semibold text-surface transition hover:opacity-90"
               >
                 Choose File
               </button>
@@ -195,7 +195,7 @@ export default function CadViewer({
 
           {/* Clean File & Size Pill + Change File */}
           <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="pointer-events-none flex items-center gap-2.5 rounded-lg border border-outline-variant bg-surface/95 px-3 py-1.5 shadow-xs backdrop-blur-sm">
+            <div className="pointer-events-none flex items-center gap-2.5 rounded-lg border border-outline-variant bg-surface-95 px-3 py-1.5 shadow-xs backdrop-blur-sm">
               <span
                 className={`h-2 w-2 rounded-full ${
                   fitsBuildVolume ? 'bg-success' : 'bg-danger'
@@ -210,14 +210,14 @@ export default function CadViewer({
             <button
               type="button"
               onClick={onRequestUpload}
-              className="cursor-pointer rounded-lg border border-outline-variant bg-surface/95 px-3 py-1.5 text-xs font-medium text-on-surface shadow-xs backdrop-blur-sm transition hover:border-on-surface"
+              className="cursor-pointer rounded-lg border border-outline-variant bg-surface-95 px-3 py-1.5 text-xs font-medium text-on-surface shadow-xs backdrop-blur-sm transition hover:border-on-surface"
             >
               Change File
             </button>
           </div>
 
           {/* Compact 3-Icon Toolbar */}
-          <div className="absolute bottom-4 right-4 flex items-center gap-1 rounded-lg border border-outline-variant bg-surface/95 p-1 shadow-xs backdrop-blur-sm">
+          <div className="absolute bottom-4 right-4 flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-95 p-1 shadow-xs backdrop-blur-sm">
             <button
               type="button"
               onClick={() => controlsRef.current?.reset()}
@@ -253,7 +253,7 @@ export default function CadViewer({
           </div>
 
           {sliceActive && (
-            <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-lg border border-outline-variant bg-surface/95 px-3 py-2 shadow-xs backdrop-blur-sm">
+            <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-95 px-3 py-2 shadow-xs backdrop-blur-sm">
               <span className="text-xs font-medium text-on-surface">Slice</span>
               <input
                 type="range"

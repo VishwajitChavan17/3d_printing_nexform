@@ -25,7 +25,7 @@ import { useQuoteFile } from '@/context/QuoteFileContext';
 const CadViewer = dynamic(() => import('@/components/three/CadViewer'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[420px] items-center justify-center bg-[#F4F5F7] text-xs font-medium text-on-surface-variant lg:h-[calc(100vh-64px)]">
+    <div className="flex h-[420px] items-center justify-center bg-surface-high text-xs font-medium text-on-surface-variant lg:h-[calc(100vh-64px)]">
       Loading 3D preview...
     </div>
   ),
@@ -292,7 +292,7 @@ export default function QuotePage() {
                             ? isSelected
                               ? 'cursor-pointer bg-surface-low text-on-surface'
                               : 'cursor-pointer text-on-surface hover:bg-surface-low'
-                            : 'cursor-not-allowed text-on-surface-variant/60'
+                            : 'cursor-not-allowed text-on-surface-variant opacity-60'
                         }`}
                       >
                         <div>
@@ -493,7 +493,7 @@ export default function QuotePage() {
                 type="button"
                 disabled={!hasLoadedModel}
                 onClick={handleOpenCheckout}
-                className="cursor-pointer rounded-xl bg-on-surface px-6 py-3 text-sm font-semibold text-surface transition hover:bg-on-surface/90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="cursor-pointer rounded-xl bg-on-surface px-6 py-3 text-sm font-semibold text-surface transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Order Now
               </button>
@@ -504,7 +504,7 @@ export default function QuotePage() {
 
       {/* Order Review Modal */}
       {checkoutOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-2xl border border-outline-variant bg-surface p-6 shadow-xl">
             <div className="flex items-center justify-between border-b border-outline-variant pb-4">
               <h2 className="font-display text-lg font-semibold text-on-surface">
@@ -581,7 +581,7 @@ export default function QuotePage() {
 
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-xl bg-on-surface py-3 text-sm font-semibold text-surface transition hover:bg-on-surface/90"
+                  className="w-full cursor-pointer rounded-xl bg-on-surface py-3 text-sm font-semibold text-surface transition hover:opacity-90"
                 >
                   Place Order &bull; ₹{displayQuote.totalPrice.toFixed(2)}
                 </button>

@@ -31,8 +31,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              `(function(){try{var theme=localStorage.getItem('nexform-theme');` +
+              `if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme;` +
+              `}catch(error){console.error('Unable to read saved theme preference.',error);}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-surface text-on-surface antialiased selection:bg-primary/30 selection:text-on-surface">
         <QuoteFileProvider>
           <Navbar />

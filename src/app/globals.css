@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-primary: #E84E0F;
   --color-primary-hover: #CF4108;
   --color-accent: #111315;
@@ -8,6 +8,9 @@
   --color-surface-low: #F8F9FA;
   --color-surface-card: #FFFFFF;
   --color-surface-high: #F1F3F5;
+  --color-surface-40: rgb(255 255 255 / 40%);
+  --color-surface-90: rgb(255 255 255 / 90%);
+  --color-surface-95: rgb(255 255 255 / 95%);
   --color-outline: #D0D5DD;
   --color-outline-variant: #E4E7EC;
   --color-on-surface: #111315;
@@ -20,10 +23,33 @@
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-accent: #F3F4F6;
+  --color-surface: #111315;
+  --color-surface-low: #181B20;
+  --color-surface-card: #1B1F26;
+  --color-surface-high: #232832;
+  --color-surface-40: rgb(17 19 21 / 40%);
+  --color-surface-90: rgb(17 19 21 / 90%);
+  --color-surface-95: rgb(17 19 21 / 95%);
+  --color-outline: #3A414D;
+  --color-outline-variant: #2B303A;
+  --color-on-surface: #F3F4F6;
+  --color-on-surface-variant: #A7AFBC;
+  --color-success: #22C55E;
+  --color-danger: #F87171;
+}
+
 html,
 body {
-  background-color: #FFFFFF;
-  color: #111315;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
   font-family: var(--font-inter), sans-serif;
   overflow-x: clip;
   scroll-behavior: smooth;

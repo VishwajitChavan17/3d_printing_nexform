@@ -47,7 +47,7 @@ export default function PrinterSelector({
               }}
               className={`w-full rounded-lg border p-3 text-left transition ${
                 !isAvailable
-                  ? 'cursor-not-allowed border-outline-variant/60 bg-surface-low/60 opacity-60'
+                  ? 'cursor-not-allowed border-outline-variant bg-surface-low opacity-60'
                   : isSelected
                     ? 'border-primary bg-primary/10'
                     : 'border-outline-variant bg-surface-card hover:border-outline'

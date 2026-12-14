@@ -110,7 +110,7 @@ export default function CapabilitiesPage() {
   const current = CAPABILITIES[activeCap];
 
   return (
-    <main data-theme="dark" className="min-h-screen bg-surface text-on-surface">
+    <main className="min-h-screen bg-surface text-on-surface">
       <PageHeader
         title="Five processes. One instant quote."
         description="Tolerances, build envelopes, and design guidelines across our additive capabilities."

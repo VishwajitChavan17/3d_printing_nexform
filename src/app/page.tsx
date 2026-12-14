@@ -248,13 +248,13 @@ export default function HomePage() {
                       </p>
                     </div>
 
-                    <div className="relative mt-5 overflow-hidden rounded-xl border border-outline-variant bg-[#F4F5F7]">
+                    <div className="relative mt-5 overflow-hidden rounded-xl border border-outline-variant bg-surface-high">
                       <img
                         src={item.image}
                         alt={item.alt}
                         className="h-48 w-full object-cover"
                       />
-                      <span className="absolute bottom-2.5 left-2.5 rounded-md border border-outline-variant bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-on-surface shadow-xs backdrop-blur-xs">
+                      <span className="absolute bottom-2.5 left-2.5 rounded-md border border-outline-variant bg-surface-95 px-2.5 py-1 text-[11px] font-medium text-on-surface shadow-xs backdrop-blur-xs">
                         {item.badge}
                       </span>
                     </div>
@@ -412,7 +412,7 @@ export default function HomePage() {
 
             <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
               {/* PLA Card (Warm Cream Studio with 3D Cutout Spool) */}
-              <div className="flex flex-col justify-between rounded-3xl border border-outline-variant bg-[#FAF9F5] transition hover:border-outline">
+              <div className="flex flex-col justify-between rounded-3xl border border-outline-variant bg-surface-card transition hover:border-outline">
                 <div className="-mt-16 flex h-52 items-end justify-center px-6 sm:-mt-20 sm:h-60">
                   <img
                     src="/images/material-pla.png"

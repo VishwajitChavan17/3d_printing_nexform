@@ -33,7 +33,7 @@ export default function ShowcasePage() {
   };
 
   return (
-    <main data-theme="light" className="min-h-screen bg-surface text-on-surface">
+    <main className="min-h-screen bg-surface text-on-surface">
       <PageHeader title="Built on NEXFORM. Proven in the field." />
       <div className="mx-auto max-w-[1600px] px-4 pb-24 sm:px-6 lg:px-8">
       <div className="flex flex-wrap gap-1.5">
@@ -57,7 +57,7 @@ export default function ShowcasePage() {
       {/* Flagship Case Study */}
       <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-lg border border-outline-variant bg-surface-card lg:grid-cols-12">
         <div data-theme="dark" className="relative flex min-h-[260px] flex-col justify-between bg-surface p-6 text-on-surface tech-grid-bg lg:col-span-6">
-          <span className="w-fit rounded border border-outline-variant bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-cyan-accent">
+          <span className="w-fit rounded border border-outline-variant bg-surface-90 px-2.5 py-1 font-mono text-[11px] text-cyan-accent">
             PA12 CARBON &bull; PRESS-FIT STEEL BUSHINGS
           </span>
           <div className="my-6 flex items-center justify-center">
@@ -152,7 +152,7 @@ export default function ShowcasePage() {
               <p className="font-display text-2xl font-bold text-on-surface">Vapor-Smoothed &amp; Dyed Black</p>
               <p className="mt-1 font-mono text-xs text-cyan-accent">Watertight • Injection-Mold Sheen • Ra 1.4µm</p>
             </div>
-            <span className="absolute bottom-3 right-3 rounded border border-cyan-accent/40 bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-accent">
+            <span className="absolute bottom-3 right-3 rounded border border-cyan-accent/40 bg-surface-90 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-accent">
               VAPOR-SMOOTHED &bull; Ra 1.4&mu;m
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function ShowcasePage() {
               <p className="font-display text-2xl font-bold text-on-surface">Raw As-Printed SLS</p>
               <p className="mt-1 font-mono text-xs text-on-surface-variant">Bead-Blasted Matte Powder Texture • Ra 8.2µm</p>
             </div>
-            <span className="absolute bottom-3 left-3 rounded border border-outline bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-on-surface">
+            <span className="absolute bottom-3 left-3 rounded border border-outline bg-surface-90 px-2.5 py-1 font-mono text-[11px] font-semibold text-on-surface">
               RAW AS-PRINTED &bull; Ra 8.2&mu;m
             </span>
           </div>

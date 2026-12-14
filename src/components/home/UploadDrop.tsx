@@ -70,7 +70,7 @@ export default function UploadDrop({ variant }: { variant: 'compact' | 'large' }
           className={`pointer-events-auto flex w-full max-w-lg cursor-pointer items-center justify-between gap-4 border px-4 py-3.5 backdrop-blur-sm transition ${
             dragging
               ? 'border-primary bg-primary/10'
-              : 'border-outline bg-surface/40 hover:border-primary'
+              : 'border-outline bg-surface-40 hover:border-primary'
           }`}
         >
           <span>

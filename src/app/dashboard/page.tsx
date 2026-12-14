@@ -38,7 +38,7 @@ export default function DashboardPage() {
   const activeOrder = ORDERS.find((o) => o.id === selectedId) ?? ORDERS[0];
 
   return (
-    <div data-theme="dark" className="min-h-screen bg-surface pt-16 text-on-surface">
+    <div className="min-h-screen bg-surface pt-16 text-on-surface">
     <main className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
       {/* Sidebar */}
       <aside className="border-b border-outline-variant bg-surface-low p-5 lg:col-span-3 lg:min-h-[calc(100vh-64px)] lg:border-b-0 lg:border-r">
@@ -194,7 +194,7 @@ export default function DashboardPage() {
                           key={o.id}
                           onClick={() => setSelectedId(o.id)}
                           className={`cursor-pointer transition ${
-                            o.id === activeOrder.id ? 'bg-surface-high/90' : 'hover:bg-surface-high/50'
+                            o.id === activeOrder.id ? 'bg-surface-high' : 'hover:bg-surface-high'
                           }`}
                         >
                           <td className="px-5 py-3.5 font-semibold text-on-surface">#{o.id}</td>
